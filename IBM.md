@@ -1,16 +1,16 @@
 # `ibm.var`
 
 ## Particle Creation Properties
-*`NUM_PARTICLES` - Defines the total number of particles in the model. Currently, the memory allocation and iterations are defined by this parameter.
-*`IBM_MAX_ITERATION` - Currently IBM uses multi-direct-forcing scheme from Kang and Hassan ([http://doi.wiley.com/10.1002/fld.2304](http://doi.wiley.com/10.1002/fld.2304)). This parameter controls the maximum number of internal iteration that IBM will perform. A value of `1` returns a explicit diffuse method.
-*`BREUGEM_PARAMETER` - Breugem [http://dx.doi.org/10.1016/j.jcp.2012.02.026](http://dx.doi.org/10.1016/j.jcp.2012.02.026) recommends that by displacing the IBM nodes by a certain factor, it will increase the accuracy of this method. This parameter controls how much the nodes are displaced inward in lattices units.
-*`MESH_COULOMB` -  During node creation for particle, one can opt to modify the position of the nodes similar to how electric charges position in a surface (see [https://doi.org/10.1016/j.jcp.2005.03.017](https://doi.org/10.1016/j.jcp.2005.03.017)
+* `NUM_PARTICLES` - Defines the total number of particles in the model. Currently, the memory allocation and iterations are defined by this parameter.
+* `IBM_MAX_ITERATION` - Currently IBM uses multi-direct-forcing scheme from Kang and Hassan ([http://doi.wiley.com/10.1002/fld.2304](http://doi.wiley.com/10.1002/fld.2304)). This parameter controls the maximum number of internal iteration that IBM will perform. A value of `1` returns a explicit diffuse method.
+* `BREUGEM_PARAMETER` - Breugem [http://dx.doi.org/10.1016/j.jcp.2012.02.026](http://dx.doi.org/10.1016/j.jcp.2012.02.026) recommends that by displacing the IBM nodes by a certain factor, it will increase the accuracy of this method. This parameter controls how much the nodes are displaced inward in lattices units.
+* `MESH_COULOMB` -  During node creation for particle, one can opt to modify the position of the nodes similar to how electric charges position in a surface (see [https://doi.org/10.1016/j.jcp.2005.03.017](https://doi.org/10.1016/j.jcp.2005.03.017)
 
-*`FLUID_DENSITY` - Defines the fluid density. 
-*`PARTICLE_DENSITY` - Defines the particle density. It is recommended to use the density ratio with *`FLUID_DENSITY` instead, while using `FLUID_DENSITY = 1.0`
-*`GX`,`GY`,`GZ`  - Defines the gravity value for the IBM. Does not apply to a body force term to the fluid simulation.
+* `FLUID_DENSITY` - Defines the fluid density. 
+* `PARTICLE_DENSITY` - Defines the particle density. It is recommended to use the density ratio with  * * `FLUID_DENSITY` instead, while using `FLUID_DENSITY = 1.0`
+* `GX`,`GY`,`GZ`  - Defines the gravity value for the IBM. Does not apply to a body force term to the fluid simulation.
 
-*`IBM_THICKNESS` - Assumed boundary thickness for IBM, default value `1`.
+* `IBM_THICKNESS` - Assumed boundary thickness for IBM, default value `1`.
 
 
 ## IBM Speed Optimization
