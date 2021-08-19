@@ -1,0 +1,5 @@
+# `ibm.var`
+
+NUM_PARTICLES
+
+IBM_MAX_ITERATION
