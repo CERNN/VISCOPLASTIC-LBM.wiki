@@ -4,16 +4,25 @@
 
 `#define IBM` - Enables the IBM, comment to disable
 
-`ID_SIM`
-`PATH_FILES`
-`N_STEPS`
-`MACR_SAVE`
-`DATA_STOP`
-`DATA_SAVE`
-`CHECKPOINT_SAVE`
-`INI_STEP`
-`RANDOM_NUMBERS`
-`SIMULATION_FOLDER_LOAD_CHECKPOINT`
+`ID_SIM` - 
+
+`PATH_FILES` - 
+
+`N_STEPS` - 
+
+`MACR_SAVE` -
+
+`DATA_STOP` -
+
+`DATA_SAVE` -
+
+`CHECKPOINT_SAVE` -
+
+`INI_STEP` -
+
+`RANDOM_NUMBERS` -
+
+`SIMULATION_FOLDER_LOAD_CHECKPOINT` -
 
 `N_GPUS` -  Number of GPUs being utilized.
 
@@ -21,12 +30,12 @@
 
 `NX`, `NY`,  `NZ_TOTAL` - Domain size in x,y,z directions
 
-`U_MAX`
+`U_MAX` -
 
-`TAU`
+`TAU` - 
 
-`RHO_0`
+`RHO_0` -
 
-`FX`, `FY`, `FZ`
+`FX`, `FY`, `FZ` -
 
 
