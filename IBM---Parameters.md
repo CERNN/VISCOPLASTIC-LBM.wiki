@@ -35,6 +35,7 @@
 
 ## Other Parameters
 
-`STENCIL_4 `STENCIL_2`
+`STENCIL_4`
+`STENCIL_2`
 
 `EXPORT_FORCES`
