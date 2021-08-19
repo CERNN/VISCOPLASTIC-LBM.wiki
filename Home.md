@@ -5,6 +5,7 @@ Welcome to the VISCOPLASTIC-LBM wiki!
 ## Compilation
 
 The requirements are:
+* Nvidia GPU
 * Nvidia drivers must be installed
 * CUDA API must be installed
 
