@@ -28,19 +28,20 @@
 `IBM_EULER_UPDATE_INTERVAL`
 
 ## Simulation Save/Report Parameters
-`IBM_PARTICLES_SAVE`
-`IBM_DATA_REPORT`
-`IBM_DATA_STOP`
-`IBM_DATA_SAVE`
-`IBM_PARTICLES_NODES_SAVE`
+`IBM_PARTICLES_SAVE` - Defines the period on which the particle center properties are exported. `false` value disables the export.
 
+`IBM_DATA_REPORT`- Defines the period on which the particle center properties are reported in the terminal . `false` value disables the report.
 
+`IBM_DATA_STOP` - Enables or disables simulation based on treat data of `stopSimIBM`. Eg. Particle reaching the bottom of the domain.
 
-`IBM_MOVEMENT_DISCRETIZATION`
+`IBM_DATA_SAVE` - Enables or disables the export of treated data of the IBM.
+
+`IBM_PARTICLES_NODES_SAVE` - Enables or disables the export of the IBM nodes. It will export in the same intervals as `IBM_PARTICLES_SAVE`
+
+`IBM_MOVEMENT_DISCRETIZATION` - ...
 
 ## Other Parameters
 
-`STENCIL_4`
-`STENCIL_2`
+`STENCIL_4` or `STENCIL_2` -  defines the stencil type based Peskin stencils [https://doi.org/10.1017/S0962492902000077](https://doi.org/10.1017/S0962492902000077). The definition can be found in `ibmGlobalFunctions.h`
 
-`EXPORT_FORCES`
+`EXPORT_FORCES` - Enables or disables the export of the force field macroscopic, useful for debugging processes. 
