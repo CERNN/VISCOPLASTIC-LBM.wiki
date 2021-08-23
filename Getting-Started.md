@@ -5,7 +5,7 @@ In order to configure a problem is necessary to change some files.
 
 ## Changing simulation parameters
 
-_[var.h](../src/CUDA/var.h)_
+### `var.h`
 * To change precision (single or double) and velocity set used, alter the field `PRECISION AND VEL. SET DEFINES`.
 * To change output options, as intervals between saving macroscopics, the ID (identification), output folder path, etc. alter the field `OUTPUT DEFINES`.
 * To change the data treatment, its frequency, use it as stop condition, save it, etc. alter the field `DATA TREATMENT DEFINES`. 
