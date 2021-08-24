@@ -29,6 +29,10 @@ Observations:
 * Do not forget to change the author name in the file before upload or share it.
 * No case validation is guaranteed. Check it with the author if required.
 
+* A 2D problem can be simulated by making one dimension with length 1 and applying a periodic condition to it.
+
+* For boundary conditions involving the IBM check its section.
+
 
 ### Changing initialization
 
@@ -47,7 +51,26 @@ _[var.h](../src/CUDA/var.h)_
 * Other kinds generalized Newtonian fluid models can be added by editing `calcOmega` in _[nnf.h](../../blob/master/src/CUDA/NNF/nnf.h)_.
 
 ### Immersed Particles
-The addition of immersed particles is implemented through the immersed boundary method (IBM). In this method, the particle is modeled as 
+The addition of immersed particles is implemented through the immersed boundary method (IBM). In this method, the particle is modeled as surface of points that 
+
+1. Define the total number of immersed bodies in the system by modifying `NUM_PARTICLES` in _[ibmVar.h](../../blob/master/src/CUDA/IBM/ibmVar.h)_.
+
+2. Define report interval as well particle and fluid density. 
+
+3. For problems involving gravity, modify its value in [ibmVar.h](../../blob/master/src/CUDA/IBM/ibmVar.h)_.
+
+4. The particle creation occur in _[ibmParticlesCreation.cpp](../../blob/master/src/CUDA/IBM/ibmParticlesCreation.cpp)_, where the initial position and velocity needs to be defined. It is important to define the correct number of particles according to `NUM_PARTICLES` in `ibm.var`, otherwise illegal memory access can occur.
+
+5. Set the boundary conditions for the immersed particles in the frontier: can be either periodic or wall. The changes are defined in _[ibmBoundaryCondition.h](../../blob/master/src/CUDA/IBM/ibmBoundaryCondition.h)_.
+
+6. Set the Physical properties of the particles which are relevant for collision. It currently use a soft-sphere collision model based on Hertz contact theory _[ibmBoundaryCondition.h](../../blob/master/src/CUDA/IBM/ibmBoundaryCondition.h)_.
+
+* Currently, 2 geometries are supported: a fixed cylinder and fixed/moveable sphere. The process to create mesh of points is found in _[particle.cpp](../../blob/master/src/CUDA/IBM/structs/particle.cpp)_. Different geometries can create by modifying the proper parameters.
+
+
+Observations: 
+* 2D problems with IBM are not currently supported.
+* It is recommended to modify only the particle density, leaving the `FLUID_DENSITY = 1`, making sure the correct mass conversions are respected.
 
 
 ## Other changes
