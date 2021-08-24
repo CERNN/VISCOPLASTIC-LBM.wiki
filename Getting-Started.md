@@ -51,27 +51,27 @@ _[var.h](../src/CUDA/var.h)_
 * Other kinds generalized Newtonian fluid models can be added by editing `calcOmega` in _[nnf.h](../../blob/master/src/CUDA/NNF/nnf.h)_.
 
 ### Immersed Particles
-The addition of immersed particles is implemented through the immersed boundary method (IBM). In this method, the particle is modeled as surface of points that 
+The addition of immersed particles is implemented through the immersed boundary method (IBM). In this method, the particle is modeled as the surface of points that exerts a body force to the fluid. To add to the model:
 
-1. Define the total number of immersed bodies in the system by modifying `NUM_PARTICLES` in _[ibmVar.h](../../blob/master/src/CUDA/IBM/ibmVar.h)_.
+1. Active the `#defineIBM` in _[var.h](../src/CUDA/var.h)_
 
-2. Define report interval as well particle and fluid density. 
+2. Define the total number of immersed bodies in the system by modifying `NUM_PARTICLES` in _[ibmVar.h](../../blob/master/src/CUDA/IBM/ibmVar.h)_.
 
-3. For problems involving gravity, modify its value in [ibmVar.h](../../blob/master/src/CUDA/IBM/ibmVar.h)_.
+3. Define report interval as well particle and fluid density. 
 
-4. The particle creation occur in _[ibmParticlesCreation.cpp](../../blob/master/src/CUDA/IBM/ibmParticlesCreation.cpp)_, where the initial position and velocity needs to be defined. It is important to define the correct number of particles according to `NUM_PARTICLES` in `ibm.var`, otherwise illegal memory access can occur.
+4. For problems where gravity is present, modify its value in [ibmVar.h](../../blob/master/src/CUDA/IBM/ibmVar.h)_ . This does not apply a hydrostatic pressure to the system.
 
-5. Set the boundary conditions for the immersed particles in the frontier: can be either periodic or wall. The changes are defined in _[ibmBoundaryCondition.h](../../blob/master/src/CUDA/IBM/ibmBoundaryCondition.h)_.
+5. The particle creation occur in _[ibmParticlesCreation.cpp](../../blob/master/src/CUDA/IBM/ibmParticlesCreation.cpp)_, where the initial position and velocity needs to be defined. It is important to define the correct number of particles according to `NUM_PARTICLES` in `ibm.var`, otherwise illegal memory access can occur.
 
-6. Set the Physical properties of the particles which are relevant for collision. It currently use a soft-sphere collision model based on Hertz contact theory _[ibmBoundaryCondition.h](../../blob/master/src/CUDA/IBM/ibmBoundaryCondition.h)_.
+6. Set the boundary conditions for the immersed particles in the frontier: can be either periodic or wall. The changes are defined in _[ibmBoundaryCondition.h](../../blob/master/src/CUDA/IBM/ibmBoundaryCondition.h)_.
 
-* Currently, 2 geometries are supported: a fixed cylinder and fixed/moveable sphere. The process to create mesh of points is found in _[particle.cpp](../../blob/master/src/CUDA/IBM/structs/particle.cpp)_. Different geometries can create by modifying the proper parameters.
+7. Set the Physical properties of the particles which are relevant for collision. It currently use a soft-sphere collision model based on Hertz contact theory _[ibmBoundaryCondition.h](../../blob/master/src/CUDA/IBM/ibmBoundaryCondition.h)_.
 
 
 Observations: 
 * 2D problems with IBM are not currently supported.
 * It is recommended to modify only the particle density, leaving the `FLUID_DENSITY = 1`, making sure the correct mass conversions are respected.
-
+* Currently, 2 geometries are supported: a fixed cylinder and fixed/moveable sphere. The process to create mesh of points is found in _[particle.cpp](../../blob/master/src/CUDA/IBM/structs/particle.cpp)_. Different geometries can created by modifying the proper parameters.
 
 ## Other changes
 
